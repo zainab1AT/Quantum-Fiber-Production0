@@ -1,0 +1,25 @@
+# Quantum & AI Fiber Optimization System
+# ========================================
+# Install:  pip install -r requirements.txt
+
+# --- Web backend ---
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.5.0
+
+# --- Scientific computing ---
+numpy>=1.24.0
+scipy>=1.11.0
+
+# --- AI / Machine Learning ---
+scikit-learn>=1.3.0
+
+# --- Quantum computing (optional — system works without it) ---
+# Qiskit is used for circuit construction & visualization.
+# If unavailable, the system falls back to pure-numpy simulation.
+qiskit>=1.0.0
+
+
+
+
+

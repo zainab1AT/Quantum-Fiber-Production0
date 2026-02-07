@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FiberLab — Sustainable Yarn from Olive Pomace</title>
+    <meta name="description" content="Optimize yarn production from olive pomace (jift) with smart fiber blending." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="/static/dashboard.css?v=6" />
+</head>
+
+<body>
+    <!-- ═══════════ Header ═══════════ -->
+    <header class="topbar">
+        <div class="container topbar__inner">
+            <div class="brand">
+                <div class="brand__mark">FL</div>
+                <div>
+                    <div class="brand__name">FiberLab</div>
+                    <div class="brand__sub">Sustainable Yarn from Olive Pomace</div>
+                </div>
+            </div>
+            <div class="topbar__actions">
+                <button class="btn btn--ghost" id="btnHealth">System Status</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+
+            <!-- ═══════════ SCREEN 1: Input Form ═══════════ -->
+            <section id="screenInput" class="screen screen--active">
+
+                <!-- Pipeline -->
+                <div class="pipeline">
+                    <div class="pipeline__step active" data-step="inputs">
+                        <div class="pipeline__num">1</div>
+                        <div class="pipeline__label">Fiber Inputs</div>
+                    </div>
+                    <div class="pipeline__arrow">
+                        <svg width="24" height="12"><polyline points="0,6 20,6" stroke="#ccc" stroke-width="2" fill="none"/><polyline points="16,2 22,6 16,10" stroke="#ccc" stroke-width="2" fill="none"/></svg>
+                    </div>
+                    <div class="pipeline__step" data-step="processing">
+                        <div class="pipeline__num">2</div>
+                        <div class="pipeline__label">Processing</div>
+                    </div>
+                    <div class="pipeline__arrow">
+                        <svg width="24" height="12"><polyline points="0,6 20,6" stroke="#ccc" stroke-width="2" fill="none"/><polyline points="16,2 22,6 16,10" stroke="#ccc" stroke-width="2" fill="none"/></svg>
+                    </div>
+                    <div class="pipeline__step" data-step="results">
+                        <div class="pipeline__num">3</div>
+                        <div class="pipeline__label">Scenarios</div>
+                    </div>
+                </div>
+
+                <!-- Input Form Card -->
+                <div class="input-card">
+                    <div class="input-card__header">
+                        <h2 class="input-card__title">Yarn Parameters</h2>
+                        <p class="input-card__desc">Configure your desired yarn properties. The system will generate 3 optimized production scenarios.</p>
+                    </div>
+
+                    <div class="input-grid">
+                        <!-- Row 1 -->
+                        <div class="field">
+                            <label class="field__label">Yarn Type</label>
+                            <div class="btn-group" data-name="yarnType">
+                                <button class="btn-opt" data-value="fine">Fine</button>
+                                <button class="btn-opt active" data-value="medium">Medium</button>
+                                <button class="btn-opt" data-value="coarse">Coarse</button>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="field__label">Spinning Method</label>
+                            <select id="spinMethod" class="select">
+                                <option value="ring" selected>Ring Spinning</option>
+                                <option value="rotor">Rotor (Open-End)</option>
+                                <option value="airjet">Air-Jet</option>
+                                <option value="unknown">Not Sure</option>
+                            </select>
+                        </div>
+
+                        <!-- Row 2 -->
+                        <div class="field">
+                            <label class="field__label">Softness / Comfort</label>
+                            <div class="btn-group" data-name="softness">
+                                <button class="btn-opt" data-value="low">Low</button>
+                                <button class="btn-opt active" data-value="medium">Medium</button>
+                                <button class="btn-opt" data-value="high">High</button>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="field__label">Tensile Strength Target</label>
+                            <div class="btn-group" data-name="tensileTarget">
+                                <button class="btn-opt" data-value="low">Low</button>
+                                <button class="btn-opt active" data-value="medium">Medium</button>
+                                <button class="btn-opt" data-value="high">High</button>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Sliders -->
+                        <div class="field">
+                            <label class="field__label">
+                                Jift (Pomace) Cellulose Ratio
+                                <span class="field__val" id="jiftVal">55%</span>
+                            </label>
+                            <input type="range" id="jiftRatio" min="10" max="80" value="55" step="1" class="slider" />
+                            <div class="slider__labels"><span>10%</span><span>80%</span></div>
+                        </div>
+
+                        <div class="field">
+                            <label class="field__label">
+                                Budget per kg
+                                <span class="field__val" id="budgetVal">$4.0</span>
+                            </label>
+                            <input type="range" id="budget" min="1" max="12" value="4" step="0.5" class="slider" />
+                            <div class="slider__labels"><span>$1</span><span>$12</span></div>
+                        </div>
+
+                        <!-- Row 4 -->
+                        <div class="field">
+                            <label class="field__label">Chemical Bleaching</label>
+                            <div class="btn-group" data-name="bleaching">
+                                <button class="btn-opt active" data-value="yes">Allowed</button>
+                                <button class="btn-opt" data-value="no">Not Allowed</button>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="field__label">
+                                Amount of Jift Available
+                                <span class="field__val" id="jiftAmtVal">0 kg</span>
+                            </label>
+                            <input type="number" id="jiftAmount" min="0" max="100000" value="0" step="1" class="input-num" placeholder="e.g. 500" />
+                            <div class="slider__labels"><span>Enter kg of raw jift you have</span></div>
+                        </div>
+
+                        <div class="field">
+                            <label class="field__label">
+                                Jift Moisture (as received)
+                                <span class="field__val" id="moistureVal">55%</span>
+                            </label>
+                            <input type="range" id="jiftMoisture" min="30" max="80" value="55" step="1" class="slider" />
+                            <div class="slider__labels"><span>30%</span><span>80%</span></div>
+                        </div>
+
+                        <div class="field field--hint">
+                            <div class="smart-hint" id="smartHint">
+                                System will generate 3 optimized scenarios based on your parameters.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Run Button -->
+                    <button class="btn btn--run" id="btnRun">
+                        Find Best Recipes
+                    </button>
+                </div>
+            </section>
+
+            <!-- ═══════════ SCREEN 2: Results ═══════════ -->
+            <section id="screenResults" class="screen">
+
+                <!-- Pipeline (done) -->
+                <div class="pipeline">
+                    <div class="pipeline__step done" data-step="inputs">
+                        <div class="pipeline__num">&#10003;</div>
+                        <div class="pipeline__label">Fiber Inputs</div>
+                    </div>
+                    <div class="pipeline__arrow">
+                        <svg width="24" height="12"><polyline points="0,6 20,6" stroke="#ccc" stroke-width="2" fill="none"/><polyline points="16,2 22,6 16,10" stroke="#ccc" stroke-width="2" fill="none"/></svg>
+                    </div>
+                    <div class="pipeline__step done" data-step="processing">
+                        <div class="pipeline__num">&#10003;</div>
+                        <div class="pipeline__label">Processing</div>
+                    </div>
+                    <div class="pipeline__arrow">
+                        <svg width="24" height="12"><polyline points="0,6 20,6" stroke="#ccc" stroke-width="2" fill="none"/><polyline points="16,2 22,6 16,10" stroke="#ccc" stroke-width="2" fill="none"/></svg>
+                    </div>
+                    <div class="pipeline__step active" data-step="results">
+                        <div class="pipeline__num">3</div>
+                        <div class="pipeline__label">Scenarios</div>
+                    </div>
+                </div>
+
+                <!-- Back + Summary bar -->
+                <div class="results-bar">
+                    <button class="btn btn--back" id="btnBack">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Change Parameters
+                    </button>
+                    <div class="results-bar__summary" id="inputSummary"></div>
+                </div>
+
+                <!-- Cellulose extraction calculator -->
+                <div class="panel cellulose-panel" id="cellulosePanel" style="display:none"></div>
+
+                <!-- Scenario Cards -->
+                <div id="resultContent"></div>
+
+                <!-- Charts -->
+                <div class="charts-row" id="chartsRow" style="display:none">
+                    <div class="panel chart-panel">
+                        <h3 class="panel__subtitle">Fiber Properties Comparison</h3>
+                        <div class="chart-wrap"><canvas id="radarChart"></canvas></div>
+                    </div>
+                    <div class="panel chart-panel">
+                        <h3 class="panel__subtitle">Cost vs Quality</h3>
+                        <div class="chart-wrap"><canvas id="barChart"></canvas></div>
+                    </div>
+                </div>
+
+                <!-- Alt Sources -->
+                <div class="panel alt-panel" id="altPanel" style="display:none">
+                    <h2 class="panel__title">Alternative Fiber Sources</h2>
+                    <div class="alt-grid" id="altGrid"></div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ═══════════ Footer ═══════════ -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <span>FiberLab — Sustainable Yarn Production · 2026</span>
+            <span class="footer__status" id="footerStatus">Initializing...</span>
+        </div>
+    </footer>
+
+    <script src="/static/dashboard.js?v=6"></script>
+</body>
+
+</html>
+
